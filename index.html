@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="AppCard">
+
+    <!-- Title -->
+    <div class="title">
+        <h1>Weather</h1>
+        <p>Search any city</p>
+    </div>
+
+    <!-- 🔍 SEARCH -->
+    <div class="searchWrapper">
+        <div class="searchArea">
+            <input id="impTXT" type="text" placeholder="Search city...">
+            <button><img src="search.png"></button>
+        </div>
+
+        <!-- Suggestions -->
+        <ul id="suggestions" class="suggestions"></ul>
+    </div>
+
+    <!-- WEATHER -->
+    <div class="WeatherDisplay">
+
+        <img src="" class="Weather-Icon">
+
+        <h1 class="temperature"></h1>
+        <h2 class="city"></h2>
+
+        <!-- BASIC -->
+        <div class="detailsInfo">
+            <div class="column">
+                <img src="humidity.png">
+                <div>
+                    <p class="humidity"></p>
+                    <span>Humidity</span>
+                </div>
+            </div>
+
+            <div class="column">
+                <img src="wind.png">
+                <div>
+                    <p class="wind"></p>
+                    <span>Wind</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXTRA -->
+        <div class="extraDetails">
+
+            <div class="extraBox">
+                <span>Feels Like</span>
+                <h3 class="feels"></h3>
+            </div>
+
+            <div class="extraBox">
+                <span>Condition</span>
+                <h3 class="desc"></h3>
+            </div>
+
+            <div class="extraBox">
+                <span>Pressure</span>
+                <h3 class="pressure"></h3>
+            </div>
+
+            <div class="extraBox">
+                <span>Visibility</span>
+                <h3 class="visibility"></h3>
+            </div>
+
+            <div class="extraBox">
+                <span>Sunrise</span>
+                <h3 class="sunrise"></h3>
+            </div>
+
+            <div class="extraBox">
+                <span>Sunset</span>
+                <h3 class="sunset"></h3>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

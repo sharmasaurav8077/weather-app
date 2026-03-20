@@ -1,0 +1,288 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'Gill Sans', Calibri, sans-serif;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* CARD */
+.AppCard{
+    width: 90%;
+    max-width: 450px;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(135deg, #5f72be, #9921e8);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+.title{
+    margin-bottom: 10px;
+}
+
+.title h1{
+    font-size: 28px;
+}
+
+.title p{
+    font-size: 14px;
+}
+
+.title span{
+    color:#222;
+    font-weight: bold;
+}
+
+/* SEARCH */
+.searchWrapper{
+    position: relative;
+}
+
+.searchArea{
+    display: flex;
+    margin-top: 10px;
+}
+
+.searchArea input{
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: none;
+    background: #2e2a4d;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.searchArea input:focus{
+    box-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+.searchArea button{
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    margin-left: 8px;
+    background: #2e2a4d;
+    cursor: pointer;
+}
+
+.searchArea button img{
+    width: 18px;
+}
+
+/* 🔥 SUGGESTION DROPDOWN (IMPORTANT FIX) */
+.suggestions{
+    position: absolute;
+    width: 100%;
+    background: rgba(30,30,60,0.95);
+    border-radius: 12px;
+    margin-top: 8px;
+    list-style: none;
+    max-height: 200px;
+    overflow-y: auto;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    z-index: 1000;
+}
+
+.suggestions li{
+    padding: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.suggestions li:hover{
+    background: rgba(255,255,255,0.1);
+    padding-left: 18px;
+}
+
+/* SCROLLBAR */
+.suggestions::-webkit-scrollbar{
+    width: 5px;
+}
+
+.suggestions::-webkit-scrollbar-thumb{
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+}
+
+/* WEATHER ICON */
+.Weather-Icon{
+    width: 110px;
+    margin-top: 10px;
+}
+
+/* TEMP */
+.temperature{
+    font-size: 50px;
+    margin-top: 5px;
+}
+
+.city{
+    font-size: 24px;
+    margin-top: -5px;
+}
+
+/* BASIC DETAILS */
+.detailsInfo{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.column{
+    display: flex;
+    align-items: center;
+}
+
+.column img{
+    width: 35px;
+    margin-right: 8px;
+}
+
+.humidity, .wind{
+    font-size: 14px;
+}
+
+/* EXTRA DETAILS */
+.extraDetails{
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.extraBox{
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 12px;
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+
+.extraBox p{
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+.extraBox h3{
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* HIDE INIT */
+.WeatherDisplay{
+    display: none;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 480px){
+
+    .AppCard{
+        width: 95%;
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    .title h1{
+        font-size: 22px;
+    }
+
+    .title p{
+        font-size: 12px;
+    }
+
+    .searchArea input{
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .searchArea button{
+        width: 40px;
+        height: 40px;
+    }
+
+    .Weather-Icon{
+        width: 80px;
+    }
+
+    .temperature{
+        font-size: 35px;
+    }
+
+    .city{
+        font-size: 18px;
+    }
+
+    .detailsInfo{
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .extraDetails{
+        grid-template-columns: 1fr;
+    }
+
+    .extraBox{
+        padding: 8px;
+    }
+
+    .extraBox h3{
+        font-size: 12px;
+    }
+
+    body{
+        padding: 10px;
+    }
+}
+
+/* ================= TABLET ================= */
+@media (max-width: 768px){
+
+    .AppCard{
+        width: 90%;
+        padding: 20px;
+    }
+
+    .Weather-Icon{
+        width: 100px;
+    }
+
+    .temperature{
+        font-size: 45px;
+    }
+}
+
+/* ================= LARGE SCREEN ================= */
+@media (min-width: 1200px){
+
+    .AppCard{
+        max-width: 500px;
+        padding: 30px;
+    }
+
+    .temperature{
+        font-size: 60px;
+    }
+
+    .Weather-Icon{
+        width: 130px;
+    }
+}
