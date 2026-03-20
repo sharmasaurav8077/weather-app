@@ -12,6 +12,7 @@ body{
     align-items: center;
     justify-content: center;
     padding: 20px;
+    padding-bottom: 60px; /* 👈 footer space */
     background: linear-gradient(135deg, #667eea, #764ba2);
 }
 
@@ -38,11 +39,6 @@ body{
 
 .title p{
     font-size: 14px;
-}
-
-.title span{
-    color:#222;
-    font-weight: bold;
 }
 
 /* SEARCH */
@@ -85,7 +81,7 @@ body{
     width: 18px;
 }
 
-/* 🔥 SUGGESTION DROPDOWN (IMPORTANT FIX) */
+/* SUGGESTIONS */
 .suggestions{
     position: absolute;
     width: 100%;
@@ -111,31 +107,22 @@ body{
     padding-left: 18px;
 }
 
-/* SCROLLBAR */
-.suggestions::-webkit-scrollbar{
-    width: 5px;
+/* WEATHER */
+.WeatherDisplay{
+    display: none;
 }
 
-.suggestions::-webkit-scrollbar-thumb{
-    background: rgba(255,255,255,0.2);
-    border-radius: 10px;
-}
-
-/* WEATHER ICON */
 .Weather-Icon{
     width: 110px;
     margin-top: 10px;
 }
 
-/* TEMP */
 .temperature{
     font-size: 50px;
-    margin-top: 5px;
 }
 
 .city{
     font-size: 24px;
-    margin-top: -5px;
 }
 
 /* BASIC DETAILS */
@@ -155,10 +142,6 @@ body{
     margin-right: 8px;
 }
 
-.humidity, .wind{
-    font-size: 14px;
-}
-
 /* EXTRA DETAILS */
 .extraDetails{
     margin-top: 20px;
@@ -171,7 +154,6 @@ body{
     background: rgba(255,255,255,0.1);
     padding: 10px;
     border-radius: 12px;
-    text-align: center;
     backdrop-filter: blur(5px);
 }
 
@@ -181,108 +163,69 @@ body{
 }
 
 .extraBox h3{
-    font-size: 14px;
-    font-weight: bold;
     margin-top: 5px;
+    font-size: 14px;
 }
 
-/* HIDE INIT */
-.WeatherDisplay{
-    display: none;
+/* 🔥 FOOTER (CENTER + PREMIUM + RESPONSIVE) */
+.footer{
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    z-index: 100;
+
+    padding: 6px 14px;
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(6px);
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+
+    transition: all 0.3s ease;
 }
 
-/* ================= MOBILE ================= */
+/* TEXT */
+.footer span{
+    font-weight: 500;
+}
+
+/* NAME LINK */
+/* NAME LINK (CLEAN PREMIUM) */
+.footer a{
+    text-decoration: none;
+    font-weight: 600;
+    color: #ffffff;
+
+    transition: all 0.3s ease;
+}
+
+/* HOVER (SUBTLE PREMIUM EFFECT) */
+.footer a:hover{
+    color: #0fd02cb7; /* soft premium bluish */
+    text-shadow: 0 0 6px rgba(10, 21, 168, 0.6);
+}
+
+/* 📱 MOBILE */
 @media (max-width: 480px){
 
-    .AppCard{
-        width: 95%;
-        padding: 15px;
-        border-radius: 15px;
-    }
-
-    .title h1{
-        font-size: 22px;
-    }
-
-    .title p{
+    .footer{
         font-size: 12px;
+        bottom: 10px;
+        padding: 5px 10px;
     }
 
-    .searchArea input{
-        font-size: 12px;
-        padding: 8px 12px;
-    }
-
-    .searchArea button{
-        width: 40px;
-        height: 40px;
-    }
-
-    .Weather-Icon{
-        width: 80px;
-    }
-
-    .temperature{
-        font-size: 35px;
-    }
-
-    .city{
-        font-size: 18px;
-    }
-
-    .detailsInfo{
-        flex-direction: column;
-        gap: 10px;
-        align-items: center;
-    }
-
-    .extraDetails{
-        grid-template-columns: 1fr;
-    }
-
-    .extraBox{
-        padding: 8px;
-    }
-
-    .extraBox h3{
-        font-size: 12px;
-    }
-
-    body{
-        padding: 10px;
-    }
 }
 
-/* ================= TABLET ================= */
+/* 📲 TABLET */
 @media (max-width: 768px){
 
-    .AppCard{
-        width: 90%;
-        padding: 20px;
+    .footer{
+        font-size: 13px;
     }
 
-    .Weather-Icon{
-        width: 100px;
-    }
-
-    .temperature{
-        font-size: 45px;
-    }
-}
-
-/* ================= LARGE SCREEN ================= */
-@media (min-width: 1200px){
-
-    .AppCard{
-        max-width: 500px;
-        padding: 30px;
-    }
-
-    .temperature{
-        font-size: 60px;
-    }
-
-    .Weather-Icon{
-        width: 130px;
-    }
 }
